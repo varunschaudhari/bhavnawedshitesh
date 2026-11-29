@@ -342,7 +342,7 @@ export function createExperience(canvas, { lowPower = false, reducedMotion = fal
       state.fTarget = state.f = clamp(f, 0, N - 1);
     },
     setLanguage(lang) {
-      plate.draw(lang === 'en' ? 'Bhavana ♥ Hitesh' : 'भावना ♥ हितेश');
+      plate.draw(lang === 'en' ? 'Jay Shri Ram' : 'जय श्री राम');
       rangoli.draw(lang === 'en' ? ['Shubh', 'Vivah'] : ['शुभ', 'विवाह']);
     },
     /** Compile shaders and draw one frame so the first reveal is smooth. */
