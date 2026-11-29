@@ -35,7 +35,7 @@ python -m http.server 8000
 |---|---|
 | Any text (Marathi and English) | `js/content.js`. Both languages have the same structure; edit the same line in each. |
 | RSVP WhatsApp number, event times, map locations | `js/config.js` |
-| Background music | Put `assets/music/wedding.mp3` (see the README in that folder) |
+| Background music | `assets/music/mangalashtaka.mp3`; to change it, set `music` in `js/config.js` (see the README in that folder) |
 | Couple photos | Put them in `assets/photos/` and list them in `js/config.js` → `photos` |
 | Camera positions per section | `js/stops.js` |
 | Colours and fonts | Top of `css/style.css` |

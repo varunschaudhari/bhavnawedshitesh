@@ -9,7 +9,7 @@ export const CONFIG = {
 
   // Background music. Put your MP3 at this path. If the file is missing,
   // the music button simply stays hidden.
-  music: 'assets/music/wedding.mp3',
+  music: 'assets/music/mangalashtaka.mp3',
 
   // Couple photos for the gallery, e.g. ['assets/photos/01.jpg', 'assets/photos/02.jpg'].
   // While this list is empty, decorated placeholder frames are shown.
