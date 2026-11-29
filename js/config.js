@@ -34,5 +34,5 @@ export const CONFIG = {
 
   // Public URL of the site once deployed (used by the Share button).
   // Leave empty to share whatever URL the guest is on.
-  siteUrl: 'https://varunschaudhari.github.io/bhavnawedshitesh/',
+  siteUrl: 'https://bhavnawedshitesh.foreverstory.in/',
 };
