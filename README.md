@@ -59,16 +59,18 @@ section id) jumps to that section.
 
 ## Deploy (free)
 
-Any static host works. Two easy options:
+The site is live on GitHub Pages at
+<https://varunschaudhari.github.io/bhavnawedshitesh/>
+(**Settings → Pages → Deploy from branch → main / root**). Every push to
+`main` redeploys it within a minute or two.
 
-- **Netlify Drop:** drag the whole folder onto <https://app.netlify.com/drop>.
-- **GitHub Pages:** push this repo, then go to **Settings → Pages → Deploy from
-  branch → main / root**.
+The site's own address is written in two places: `siteUrl` in
+`js/config.js` (used by the Share button) and the `og:url` / `og:image` tags
+in `index.html` (WhatsApp previews need absolute URLs). If you move the site
+to another host or a custom domain, update both.
 
-After deploying:
-1. Set `siteUrl` in `js/config.js` to the live URL (used by the Share button).
-2. In `index.html`, change `og:image` to the full URL of
-   `assets/og-image.jpg` so WhatsApp shows the preview image.
+Any other static host also works, for example Netlify Drop: drag the whole
+folder onto <https://app.netlify.com/drop>.
 
 ## Privacy
 
