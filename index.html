@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>भावना ♥ हितेश — शुभ विवाह</title>
+  <meta name="description" content="Bhavana weds Hitesh · Wednesday, 30 December 2026 · Balaji Lawn, Kalyan. चि. सौ. कां. भावना व चि. हितेश यांचा शुभ विवाह." />
+  <meta name="theme-color" content="#5c1324" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="भावना ♥ हितेश — शुभ विवाह" />
+  <meta property="og:description" content="Bhavana weds Hitesh · 30 December 2026 · Kalyan. You are warmly invited." />
+  <!-- After deploying, change this to the full URL, e.g. https://your-site.netlify.app/assets/og-image.jpg
+       (WhatsApp/Facebook previews need an absolute URL). -->
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6c6 10 14 16 14 28a14 14 0 0 1-28 0C18 22 26 16 32 6z' fill='%23f39c12'/%3E%3Cpath d='M32 22c3 5 6 8 6 13a6 6 0 0 1-12 0c0-5 3-8 6-13z' fill='%23ffe08a'/%3E%3Cpath d='M8 46h48c-2 8-12 12-24 12S10 54 8 46z' fill='%238e2a1f'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Tiro+Devanagari+Marathi:ital@0;1&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.8.2/dist/es-module-shims.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="is-loading">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="sky-fallback" aria-hidden="true"></div>
+
+  <!-- Loader -->
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="loader__diya" aria-hidden="true">
+      <span class="loader__flame"></span>
+      <span class="loader__bowl"></span>
+    </div>
+    <p class="loader__invocation">॥ श्री गणेशाय नमः ॥</p>
+    <p class="loader__text" data-loader-text>मंगल कार्याची तयारी सुरू आहे…</p>
+    <div class="loader__bar"><span data-loader-bar></span></div>
+  </div>
+
+  <!-- Temple doors (entry screen) -->
+  <div id="doors" class="doors" hidden>
+    <div class="doors__panel doors__panel--left" aria-hidden="true"><div class="doors__carving"></div></div>
+    <div class="doors__panel doors__panel--right" aria-hidden="true"><div class="doors__carving"></div></div>
+    <div class="doors__content" data-doors-content></div>
+  </div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <a class="monogram" href="#hero" aria-label="Bhavana ♥ Hitesh">
+      <span>भा</span><i>♥</i><span>हि</span>
+    </a>
+    <div class="topbar__actions">
+      <button class="pill" type="button" data-lang-toggle>English</button>
+      <button class="icon-btn" type="button" data-music-toggle hidden aria-pressed="false" aria-label="Music">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-on"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-off"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="dots" aria-label="Sections" data-dots></nav>
+
+  <main id="content" data-content></main>
+
+  <div class="lightbox" data-lightbox hidden>
+    <button class="lightbox__close" type="button" data-lightbox-close>×</button>
+    <img alt="" data-lightbox-img />
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <audio data-music loop preload="none"></audio>
+
+  <noscript>
+    <div class="noscript">
+      <h1>भावना ♥ हितेश — शुभ विवाह</h1>
+      <p>विवाह मुहूर्त: बुधवार, दि. ३०/१२/२०२६, संध्याकाळी ५ वा. ५४ मि.<br />बालाजी लॉन, निक्कीनगर, आधारवाडी, कल्याण (प.)</p>
+      <p>हळदी समारंभ: मंगळवार, दि. २९/१२/२०२६, सायंकाळी ५.०० वा.<br />माळी समाज हॉल, रामदासवाडी, कल्याण (प.)</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
