@@ -276,7 +276,7 @@ async function boot() {
   setLoader(0.12);
 
   const fonts = document.fonts
-    ? Promise.race([Promise.all([document.fonts.load('64px "Yatra One"'), document.fonts.ready]), timeout(4000)])
+    ? Promise.race([Promise.all([document.fonts.load('600 64px "Laila"', 'भावना हितेश'), document.fonts.ready]), timeout(4000)])
     : Promise.resolve();
 
   if (hasWebGL2()) {

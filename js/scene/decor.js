@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { diyaGeometry, flameGeometry } from './shapes.js';
 import { rng } from './util.js';
 
-const FONT_DISPLAY = '"Yatra One", "Tiro Devanagari Marathi", serif';
+// Same display face as the page headings (css --font-display); only weight 600 is loaded.
+const displayFont = (px) => `600 ${px}px "Laila", "Tiro Devanagari Marathi", serif`;
 
 /** Diyas: instanced clay bowls + flickering HDR flames (bloom makes them glow). */
 export function buildDiyas(M, positions) {
@@ -171,7 +172,7 @@ function drawFlagCanvas() {
   g.arc(0, 0, 42, 0, Math.PI * 2);
   g.fill();
   g.fillStyle = '#e05300';
-  g.font = `56px ${FONT_DISPLAY}`;
+  g.font = displayFont(56);
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.fillText('ॐ', 0, 4);
@@ -216,10 +217,10 @@ export function buildNameplate({ position, width, height }) {
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     let size = Math.round(H * 0.5);
-    g.font = `${size}px ${FONT_DISPLAY}`;
+    g.font = displayFont(size);
     while (g.measureText(text).width > W * 0.84 && size > 20) {
       size -= 4;
-      g.font = `${size}px ${FONT_DISPLAY}`;
+      g.font = displayFont(size);
     }
     g.shadowColor = 'rgba(0,0,0,0.5)';
     g.shadowBlur = 8;
@@ -315,7 +316,7 @@ export function buildRangoli({ center, radius, maxAnisotropy = 4 }) {
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     const size = lines.length > 1 ? 62 : 70;
-    g.font = `${size}px ${FONT_DISPLAY}`;
+    g.font = displayFont(size);
     lines.forEach((ln, i) => g.fillText(ln, 0, (i - (lines.length - 1) / 2) * size * 1.05 + 6));
     g.restore();
     tex.needsUpdate = true;

@@ -12,7 +12,9 @@
   --paper-1: #fffdf7;
   --paper-2: #fff4e2;
   --paper-3: #fbe9cf;
-  --font-display: 'Yatra One', 'Tiro Devanagari Marathi', serif;
+  /* Laila forms Marathi conjuncts (स्म, त्र, र्व…) correctly, unlike Yatra One.
+     Only its 600 weight is loaded, so headings set to 400 still render at 600. */
+  --font-display: 'Laila', 'Tiro Devanagari Marathi', serif;
   --font-serif: 'Tiro Devanagari Marathi', Georgia, serif;
   --font-body: 'Mukta', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius: 20px;
@@ -287,6 +289,11 @@ main {
   font-size: 16px;
   color: #fff0c9;
   text-shadow: 0 2px 10px rgba(60, 10, 20, 0.8);
+}
+/* Laila's Latin letters are wider than its Devanagari, so the English names
+   need a smaller size to stay on one line. */
+html[lang='en'] .hero__names {
+  font-size: clamp(38px, 7.4vw, 104px); /* one line down to ~360px-wide phones */
 }
 html[lang='en'] .hero__place {
   letter-spacing: 0.3em;
@@ -1212,6 +1219,7 @@ body.is-open .dots {
 .doors__names i {
   font-style: normal;
   font-size: 0.45em;
+  margin: 0.1em 0 0.4em; /* clear of the tall ि matra in हितेश */
   color: #ff6b88;
   animation: beat 1.6s ease-in-out infinite;
 }
