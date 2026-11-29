@@ -119,7 +119,7 @@ export const CONTENT = {
       managers: 'व्यवस्थापक',
       humble: 'आपले नम्र',
       kids: 'किलबिल परिवार',
-      kidsLine: 'आमच्या आत्याच्या व मावशीच्या लग्नाला यायचं हं !…',
+      kidsLine: 'आमच्या आत्याच्या व मावशीच्या लग्नाला यायचं हं !…', //   keeps "!…" from wrapping alone
       lists: {
         memory: [
           'स्व. राजाराम गणपतशेठ कापुरे',

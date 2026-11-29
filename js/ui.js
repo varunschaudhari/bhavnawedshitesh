@@ -76,7 +76,9 @@ const calButtons = (key, t) => `
     <button class="chip" type="button" data-ics="${key}">${esc(t.actions.ics)}</button>
   </div>`;
 
-const list = (items, cls = '') => `<ul class="names ${cls}">${items.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`;
+// --rows lets CSS fill the two name columns top-to-bottom, evenly split.
+const list = (items, cls = '') =>
+  `<ul class="names ${cls}" style="--rows:${Math.ceil(items.length / 2)}">${items.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`;
 
 export function renderContent(lang, { guest }) {
   const t = CONTENT[lang];
@@ -199,14 +201,14 @@ export function renderContent(lang, { guest }) {
     7,
     `<article class="panel panel--family">
       ${head(F.title)}
-      <blockquote class="verse">${t.muhurat.verse.map(esc).join('<br>')}</blockquote>
+      <blockquote class="verse">${t.muhurat.verse.map((l) => esc(l).replace(/ ([।॥])/g, '&nbsp;$1')).join('<br>')}</blockquote>
       <div class="fam-grid">
-        ${group(F.memory, F.lists.memory, 'fam--wide fam--memory')}
-        ${group(F.inviters, F.lists.inviters, 'fam--wide fam--inviters')}
+        ${group(F.memory, F.lists.memory, 'fam--memory')}
+        ${group(F.inviters, F.lists.inviters, 'fam--inviters')}
         ${group(F.prerak, F.lists.prerak)}
         ${group(F.managers, F.lists.managers)}
-        ${group(F.humble, F.lists.humble, 'fam--wide')}
-        <div class="fam fam--wide fam--kids"><h3>❖ ${esc(F.kids)} ❖</h3><p>${esc(F.kidsLine)}</p></div>
+        ${group(F.humble, F.lists.humble)}
+        <div class="fam fam--kids"><h3>❖ ${esc(F.kids)} ❖</h3><p>${esc(F.kidsLine)}</p></div>
       </div>
     </article>`
   );
