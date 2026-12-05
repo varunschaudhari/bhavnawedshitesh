@@ -172,58 +172,90 @@ window.addEventListener('resize', measure);
 if ('ResizeObserver' in window) new ResizeObserver(() => measure()).observe(els.content);
 
 // ── Music ────────────────────────────────────────────────────────
-let musicReady = false;
-let musicWanted = false;
+// Music is on by default. Browsers only allow sound after the visitor's
+// first tap or key press, so we try straight away (some browsers allow it)
+// and again on every tap until it plays: in practice, the tap that opens
+// the doors. The button shows the visitor's choice, so it reads "on" from
+// the start; tapping it turns the music off.
+let musicWanted = !!CONFIG.music;
+let fadeId = 0;
+
 if (CONFIG.music) {
   els.audio.src = CONFIG.music;
   els.audio.preload = 'metadata';
-  els.audio.volume = 0.6;
   els.audio.addEventListener('loadedmetadata', () => {
-    musicReady = true;
     els.musicBtn.hidden = false;
   });
   els.audio.addEventListener('error', () => {
-    musicReady = false;
+    musicWanted = false;
     els.musicBtn.hidden = true;
   });
 }
 
+function showMusicState() {
+  els.musicBtn.setAttribute('aria-pressed', String(musicWanted));
+  els.musicBtn.classList.toggle('is-on', musicWanted);
+}
+
+function playMusic() {
+  if (!musicWanted || !els.audio.paused) return;
+  els.audio.volume = 0;
+  els.audio
+    .play()
+    .then(() => fadeVolume(0.6, 1800))
+    .catch(() => {}); // not allowed yet: the next tap tries again
+}
+
 function setMusic(on) {
-  musicWanted = on;
-  els.musicBtn.setAttribute('aria-pressed', String(on));
-  els.musicBtn.classList.toggle('is-on', on);
-  if (!musicReady && !CONFIG.music) return;
-  if (on) {
-    els.audio.volume = 0;
-    els.audio
-      .play()
-      .then(() => fadeVolume(0.6, 1800))
-      .catch(() => {
-        els.musicBtn.classList.remove('is-on');
-        els.musicBtn.setAttribute('aria-pressed', 'false');
-      });
+  musicWanted = on && !!CONFIG.music;
+  showMusicState();
+  if (musicWanted) {
+    playMusic();
   } else {
+    fadeId++;
     els.audio.pause();
   }
 }
 
+// A timer, not animation frames: frames can stall while the screen is
+// still (e.g. on the doors), which would leave the music silent.
 function fadeVolume(to, ms) {
+  const id = ++fadeId;
   const from = els.audio.volume;
   const t0 = performance.now();
-  const step = (now) => {
-    const k = Math.min(1, (now - t0) / ms);
+  const timer = setInterval(() => {
+    if (id !== fadeId) return clearInterval(timer); // paused or restarted meanwhile
+    const k = Math.min(1, (performance.now() - t0) / ms);
     els.audio.volume = from + (to - from) * k;
-    if (k < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
+    if (k >= 1) clearInterval(timer);
+  }, 50);
+}
+
+// Any tap, click or key press lets the browser play sound, so each one
+// starts the music if it should be playing and isn't. This also resumes
+// it after the phone interrupts it (e.g. a call). The music button is
+// left out: tapping it means "turn it off".
+const nudgeMusic = (e) => {
+  if (e.target instanceof Element && e.target.closest('[data-music-toggle]')) return;
+  playMusic();
+};
+for (const type of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) {
+  document.addEventListener(type, nudgeMusic, { capture: true, passive: true });
 }
 
 els.musicBtn.addEventListener('click', () => setMusic(!musicWanted));
 document.addEventListener('visibilitychange', () => {
-  if (!musicReady || !musicWanted) return;
-  if (document.hidden) els.audio.pause();
-  else els.audio.play().catch(() => {});
+  if (!musicWanted) return;
+  if (document.hidden) {
+    fadeId++;
+    els.audio.pause();
+  } else {
+    playMusic();
+  }
 });
+
+showMusicState();
+playMusic();
 
 // ── Loader & doors ───────────────────────────────────────────────
 function setLoader(p) {
@@ -239,6 +271,9 @@ function showDoors() {
   els.doorsContent.innerHTML = renderDoors(lang, { guest });
   els.doors.hidden = false;
   document.body.classList.add('is-locked');
+  // Download the song while the guest reads the doors, so it starts
+  // as soon as they tap.
+  if (musicWanted) els.audio.preload = 'auto';
   els.doors.addEventListener('click', (e) => {
     if (!e.target.closest('[data-open]')) return;
     openDoors();
@@ -249,7 +284,7 @@ function showDoors() {
 function openDoors() {
   if (els.doors.classList.contains('is-opening')) return;
   els.doors.classList.add('is-opening');
-  setMusic(true);
+  playMusic();
   setTimeout(() => {
     document.body.classList.remove('is-locked');
     document.body.classList.add('is-open');
