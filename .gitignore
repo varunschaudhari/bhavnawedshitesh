@@ -1,0 +1,2 @@
+# Personal Claude Code settings (may reference local credentials)
+.claude/settings.local.json
