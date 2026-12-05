@@ -73,8 +73,11 @@
   <main id="content" data-content></main>
 
   <div class="lightbox" data-lightbox hidden>
-    <button class="lightbox__close" type="button" data-lightbox-close>×</button>
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous photo">‹</button>
     <img alt="" data-lightbox-img />
+    <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Next photo">›</button>
+    <p class="lightbox__count" data-lightbox-count></p>
   </div>
   <div class="toast" data-toast role="status" aria-live="polite"></div>
 

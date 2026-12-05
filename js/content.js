@@ -108,7 +108,10 @@ export const CONTENT = {
       title: 'क्षणचित्रे',
       sub: 'आमच्या आनंदाचे काही क्षण',
       soon: 'फोटो लवकरच…',
+      open: 'फोटो मोठा पाहा',
       close: 'बंद करा',
+      prev: 'मागील फोटो',
+      next: 'पुढील फोटो',
     },
 
     family: {
@@ -321,7 +324,10 @@ export const CONTENT = {
       title: 'Our Moments',
       sub: 'A few moments of our happiness',
       soon: 'Photos coming soon…',
+      open: 'View photo',
       close: 'Close',
+      prev: 'Previous photo',
+      next: 'Next photo',
     },
 
     family: {

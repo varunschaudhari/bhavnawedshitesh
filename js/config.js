@@ -11,9 +11,17 @@ export const CONFIG = {
   // the music button simply stays hidden.
   music: 'assets/music/mangalashtaka.mp3',
 
-  // Couple photos for the gallery, e.g. ['assets/photos/01.jpg', 'assets/photos/02.jpg'].
-  // While this list is empty, decorated placeholder frames are shown.
-  photos: [],
+  // Couple photos for the gallery, shown in this order.
+  // If this list is empty, decorated placeholder frames are shown instead.
+  photos: [
+    'assets/photos/01.jpg',
+    'assets/photos/02.jpg',
+    'assets/photos/03.jpg',
+    'assets/photos/04.jpg',
+    'assets/photos/05.jpg',
+    'assets/photos/06.jpg',
+    'assets/photos/07.jpg',
+  ],
 
   events: {
     haldi: {

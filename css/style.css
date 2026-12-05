@@ -645,15 +645,20 @@ html[lang='en'] .hero__place {
 
 /* ───────────────────────── Gallery ───────────────────────── */
 .panel--gallery {
-  width: min(100%, 560px);
+  width: min(100%, 680px);
 }
+/* Arches wrap 4 per row (2 on phones), a short last row centred: 7 photos
+   sit as 4 + 3. */
 .frames {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  --gap: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
 }
 .frame {
   position: relative;
+  flex: 0 0 calc((100% - 3 * var(--gap)) / 4);
   aspect-ratio: 3 / 4;
   padding: 0;
   border: 0;
@@ -675,6 +680,7 @@ html[lang='en'] .hero__place {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 20%; /* keep faces clear of the arch's curve */
   transition: transform 0.5s ease;
 }
 .frame:hover img {
@@ -1275,14 +1281,50 @@ body.is-open .dots {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 64px 20px;
   background: rgba(20, 4, 10, 0.92);
+  touch-action: pan-y;
 }
 .lightbox img {
   max-width: 100%;
   max-height: 100%;
   border-radius: 12px;
   box-shadow: 0 0 0 3px var(--gold);
+}
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  border: 1px solid rgba(245, 201, 106, 0.5);
+  border-radius: 50%;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--gold-pale);
+  background: rgba(63, 10, 27, 0.75);
+  cursor: pointer;
+}
+.lightbox__nav--prev {
+  left: 16px;
+}
+.lightbox__nav--next {
+  right: 16px;
+}
+.lightbox__nav:hover,
+.lightbox__close:hover {
+  background: rgba(107, 20, 48, 0.95);
+}
+.lightbox__count {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--gold-pale);
 }
 .lightbox__close {
   position: absolute;
@@ -1385,8 +1427,8 @@ body.is-open .dots {
     grid-template-rows: none;
     grid-auto-flow: row;
   }
-  .frames {
-    grid-template-columns: repeat(2, 1fr);
+  .frame {
+    flex-basis: calc((100% - var(--gap)) / 2);
   }
   .dots {
     display: none;

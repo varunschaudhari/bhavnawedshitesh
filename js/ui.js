@@ -183,7 +183,7 @@ export function renderContent(lang, { guest }) {
   );
 
   const frames = photos.length
-    ? photos.map((src, i) => `<button class="frame" type="button" data-photo="${i}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join('')
+    ? photos.map((src, i) => `<button class="frame" type="button" data-photo="${i}" aria-label="${esc(t.gallery.open)} ${localDigits(i + 1, lang)}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></button>`).join('')
     : Array.from({ length: 6 }, (_, i) => `<div class="frame frame--empty" aria-hidden="true"><span class="frame__motif">${['❁', '✿', '❀', '✾', '❃', '✽'][i]}</span><span class="frame__soon">${esc(t.gallery.soon)}</span></div>`).join('');
 
   const gallery = sec(
@@ -327,7 +327,7 @@ export function bindContent(root, lang, { toast }) {
       return;
     }
     const photo = e.target.closest('[data-photo]');
-    if (photo) openLightbox(CONFIG.photos[Number(photo.dataset.photo)]);
+    if (photo) openLightbox(CONFIG.photos, Number(photo.dataset.photo), { t, lang, returnFocus: photo });
   };
 
   const form = root.querySelector('[data-rsvp]');
@@ -376,15 +376,58 @@ export function bindContent(root, lang, { toast }) {
   };
 }
 
-function openLightbox(src) {
+/** Full-screen photo viewer: arrows, swipe and ←/→ step through, Esc or the backdrop closes. */
+function openLightbox(photos, start, { t, lang, returnFocus }) {
   const box = document.querySelector('[data-lightbox]');
   const img = box.querySelector('[data-lightbox-img]');
-  img.src = src;
-  box.hidden = false;
+  const count = box.querySelector('[data-lightbox-count]');
+  const closeBtn = box.querySelector('[data-lightbox-close]');
+  const prevBtn = box.querySelector('[data-lightbox-prev]');
+  const nextBtn = box.querySelector('[data-lightbox-next]');
+  const many = photos.length > 1;
+  closeBtn.setAttribute('aria-label', t.gallery.close);
+  prevBtn.setAttribute('aria-label', t.gallery.prev);
+  nextBtn.setAttribute('aria-label', t.gallery.next);
+  prevBtn.hidden = nextBtn.hidden = count.hidden = !many;
+
+  let i = 0;
+  const show = (k) => {
+    i = (k + photos.length) % photos.length;
+    img.src = photos[i];
+    count.textContent = `${localDigits(i + 1, lang)} / ${localDigits(photos.length, lang)}`;
+  };
+
+  const ac = new AbortController();
+  const on = (el, type, fn, opts) => el.addEventListener(type, fn, { ...opts, signal: ac.signal });
   const close = () => {
+    ac.abort();
     box.hidden = true;
     img.removeAttribute('src');
-    box.removeEventListener('click', close);
+    document.body.classList.remove('is-locked');
+    returnFocus?.focus({ preventScroll: true });
   };
-  box.addEventListener('click', close);
+
+  on(box, 'click', (e) => {
+    if (e.target.closest('[data-lightbox-prev]')) show(i - 1);
+    else if (e.target.closest('[data-lightbox-next]')) show(i + 1);
+    else if (e.target === box || e.target.closest('[data-lightbox-close]')) close();
+  });
+  on(document, 'keydown', (e) => {
+    if (e.key === 'Escape') close();
+    else if (many && e.key === 'ArrowLeft') show(i - 1);
+    else if (many && e.key === 'ArrowRight') show(i + 1);
+  });
+  let x0 = null;
+  on(box, 'touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+  on(box, 'touchend', (e) => {
+    if (x0 === null || !many) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+  });
+
+  show(start);
+  box.hidden = false;
+  document.body.classList.add('is-locked');
+  closeBtn.focus({ preventScroll: true });
 }
